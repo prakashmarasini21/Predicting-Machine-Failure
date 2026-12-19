@@ -1,7 +1,8 @@
+
 streamlit
 pandas
 numpy
 scikit-learn==1.8.0
+joblib
 matplotlib
 seaborn
-joblib
