@@ -1,0 +1,181 @@
+# Predicting Machine Failure Using Machine Learning
+
+## Project Overview
+
+This project uses machine learning to predict potential machine failures based on operational and sensor data. The goal is to identify machines that may experience failures before they occur, helping support predictive maintenance, reduce unexpected downtime, and improve operational efficiency.
+
+The project uses the AI4I 2020 Predictive Maintenance Dataset and includes data preprocessing, feature engineering, model training, model evaluation, and a Streamlit application for interactive predictions.
+
+## Dataset
+
+**Dataset:** AI4I 2020 Predictive Maintenance Dataset
+
+The dataset contains 10,000 records and 14 original columns describing machine operating conditions and failure information.
+
+Key features include:
+
+- Machine type
+- Air temperature
+- Process temperature
+- Rotational speed
+- Torque
+- Tool wear
+- Machine failure
+
+The target variable is `Machine failure`, which indicates whether a machine experienced a failure.
+
+## Data Preprocessing and Feature Engineering
+
+The following preprocessing steps were performed:
+
+- Checked the dataset for missing values and duplicate records.
+- Removed unnecessary identifier columns.
+- Excluded failure-mode columns to prevent target leakage.
+- Handled numerical and categorical features using appropriate preprocessing pipelines.
+- Applied numerical imputation and standardization.
+- Encoded categorical variables.
+
+Two additional features were engineered:
+
+1. **Temperature Difference:** Difference between process temperature and air temperature.
+2. **Estimated Power:** Calculated using torque and rotational speed.
+
+## Machine Learning Models
+
+Three machine learning algorithms were trained and compared:
+
+1. **Logistic Regression**
+2. **Random Forest Classifier**
+3. **HistGradientBoosting Classifier**
+
+The models were evaluated using validation data. HistGradientBoosting was selected as the final model based on its validation F1-score.
+
+A decision threshold was also tuned using validation data to improve the balance between precision and recall.
+
+## Model Evaluation
+
+The selected HistGradientBoosting model was evaluated on a separate test dataset.
+
+| Evaluation Metric | Test Result |
+|---|---:|
+| Accuracy | 98.87% |
+| Precision | 82.69% |
+| Recall | 84.31% |
+| F1-Score | 83.50% |
+| ROC-AUC | 98.57% |
+| PR-AUC | 88.32% |
+
+**Confusion Matrix:**
+
+- True Negatives: 1,440
+- False Positives: 9
+- False Negatives: 8
+- True Positives: 43
+
+These results show that the selected model identifies a substantial proportion of machine failures while maintaining high overall accuracy.
+
+## Feature Importance
+
+Permutation feature importance was used to understand which features contributed most to the model's predictions.
+
+The most influential features included:
+
+- Rotational speed
+- Temperature difference
+- Tool wear
+- Estimated power
+- Torque
+
+These results indicate which operational measurements were most useful for predictions in this dataset. Feature importance reflects model associations, not necessarily causal relationships.
+
+## Streamlit Application
+
+A Streamlit application was developed to make the trained model accessible through an interactive interface.
+
+The application supports:
+
+- Entering machine operating conditions for individual predictions.
+- Predicting whether a machine is likely to experience a failure.
+- Reviewing model performance and evaluation metrics.
+- Uploading CSV files for batch predictions.
+- Downloading prediction results.
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Seaborn
+- Joblib
+- Streamlit
+- Google Colab
+- GitHub
+
+## Project Structure
+
+```text
+Predicting-Machine-Failure/
+│
+├── ai4i2020.csv
+├── Week8_Prakash_Marasini.ipynb
+├── predictive_maintenance_model.joblib
+├── streamlit_app (1).py
+├── model_comparison_validation.csv
+├── test_metrics.json
+├── test_predictions.csv
+├── requirements.txt
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/prakashmarasini21/Predicting-Machine-Failure.git
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
+cd Predicting-Machine-Failure
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Streamlit Application
+
+```bash
+streamlit run "streamlit_app (1).py"
+```
+
+The application will open in your browser.
+
+## Future Improvements
+
+Potential improvements include:
+
+- Testing the model with real-world industrial sensor data.
+- Collecting more machine failure records.
+- Exploring additional machine learning algorithms.
+- Improving prediction performance through further feature engineering.
+- Integrating real-time sensor data for continuous monitoring.
+- Deploying the application to a cloud platform.
+
+## Limitations
+
+The AI4I 2020 dataset is synthetic. Although the model achieved strong test results, its performance should be validated using real industrial data before being used in production. Predictions should support—not replace—maintenance inspections and expert decisions.
+
+## Author
+
+**Prakash Marasini**
+
+GitHub: [prakashmarasini21](https://github.com/prakashmarasini21)
+
+Repository: [Predicting Machine Failure](https://github.com/prakashmarasini21/Predicting-Machine-Failure)
